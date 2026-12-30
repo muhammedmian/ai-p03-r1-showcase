@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent automotive lead qualification prototype demonstrating business process automation, PMO governance, quality assurance and controlled delivery.">
+<title>Automotive Lead Qualification | Muhammed N. Mian — AI-P03-R1</title>
+<style>
+:root{--navy:#102b40;--ink:#143047;--teal:#087b81;--teal-dark:#076069;--muted:#526675;--surface:#f2f6f8;--line:#dce5e9;--white:#fff;--alert:#8a510d;--green:#14685b;--shadow:0 5px 20px rgba(16,43,64,.05)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--surface);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;font-size:16px}
+a{color:var(--teal-dark);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #dfad47;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+header{background:var(--navy);color:#fff;border-bottom:4px solid #26a7a3}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #355165;gap:20px}
+.brand strong{font-size:15px;font-weight:650;letter-spacing:.01em}
+.brand span{font-size:13px;color:#bbd8e1}
+.hero{padding:45px 0 42px;max-width:850px}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#8ad3d4;margin:0 0 15px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px;max-width:850px}
+.hero p.lead{color:#d6e5ed;font-size:clamp(16px,2vw,19px);max-width:770px;margin:0 0 24px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:12px 18px;font-weight:700;text-decoration:none;line-height:1.35}
+.btn.primary{background:#148b91;color:#fff}
+.btn.primary:hover{background:#096b73}
+.btn.outline{border-color:#7796a7;color:#fff}
+.btn.outline:hover{background:#213f52}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:#c7dbe5;font-size:13px;margin-top:24px}
+nav{background:#fff;border-bottom:1px solid var(--line)}
+nav ul{display:flex;flex-wrap:wrap;gap:12px 26px;margin:0;padding:14px 0;list-style:none}
+nav a{font-size:13px;text-decoration:none;font-weight:650;color:var(--muted)}
+nav a:hover{text-decoration:underline;color:var(--teal-dark)}
+main{padding:27px 0 40px}
+section{scroll-margin-top:16px;margin:0 0 30px}
+h2{font-size:25px;letter-spacing:-.025em;line-height:1.25;margin:0 0 12px}
+h3{font-size:17px;line-height:1.35;letter-spacing:-.01em;margin:0 0 9px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;min-width:0}
+.kpi strong{display:block;color:var(--navy);font-size:32px;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi:nth-child(4){background:#e3f2f1;border-color:#c7dfdf}
+.kpi:nth-child(4) strong{color:var(--teal-dark)}
+.kpi span{display:block;font-weight:700;font-size:13px;margin-top:7px}
+.kpi small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.note{color:var(--muted);font-size:13px;line-height:1.55}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:10px}
+.step{position:relative;border:1px solid #d7e5e8;background:#f5fafb;border-radius:9px;padding:16px;min-width:0}
+.step:not(:last-child):after{content:"→";position:absolute;right:-21px;top:calc(50% - 14px);color:#63858c;font-size:20px}
+.step strong{display:block;font-size:15px;color:var(--teal-dark);margin-bottom:5px}
+.step span{font-size:13px;color:var(--muted)}
+.guardrails{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.guard{border-left:3px solid #ad813b;background:#fbf8f1;padding:12px 14px;border-radius:0 7px 7px 0;font-size:13px}
+.guard strong{display:block;color:#754b17;margin-bottom:4px}
+.chart{display:grid;gap:12px;margin:16px 0}
+.bar-row{display:grid;grid-template-columns:125px 1fr 28px;gap:10px;align-items:center;font-size:13px}
+.bar-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:13px;background:#e8eef1;border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#3b7faa;border-radius:4px}
+.fill.teal{background:#17868b}
+.callout{border-left:4px solid var(--teal);background:#e6f4f3;padding:12px 14px;color:#245054;border-radius:0 8px 8px 0;font-size:14px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th,td{padding:11px 9px;border-bottom:1px solid #e5ecef;vertical-align:top}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.035em;color:var(--muted);background:#f1f5f7}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody th{font-weight:650}
+.pill{display:inline-block;background:#e5f2ef;color:#155c52;padding:3px 8px;border-radius:5px;font-weight:700;font-size:12px;white-space:nowrap}
+.pill.warn{background:#fff1d9;color:#835116}
+.pill.neutral{background:#e8eef1;color:#506271}
+.pill.stop{background:#f9e8e9;color:#903840}
+.delivery article{border-top:3px solid var(--teal)}
+.delivery p{font-size:14px;color:#455d6d}
+.delivery strong{font-weight:700}
+.bullets{padding-left:19px;margin:8px 0 0}
+.bullets li{margin:0 0 7px}
+.bullets li:last-child{margin-bottom:0}
+.banner{display:flex;align-items:center;gap:20px;justify-content:space-between;background:#103748;color:#fff;border-radius:12px;padding:25px;flex-wrap:wrap}
+.banner h2{font-size:23px;margin-bottom:7px}
+.banner p{font-size:14px;color:#d1e2e9;max-width:670px}
+footer{border-top:1px solid var(--line);padding:20px 0 24px;font-size:12px;color:#5f7381}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(2,1fr);gap:12px}.step:after{display:none}.guardrails{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}.panel{padding:17px}.hero{padding:30px 0}.brand{align-items:flex-start;flex-direction:column;gap:3px}.flow{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 25px;gap:7px}.kpi{padding:13px}.kpi strong{font-size:27px}h2{font-size:22px}.banner{padding:20px}.hero-actions .btn{width:100%}table{font-size:13px}}
+@media print{body{background:#fff;font-size:11pt}header{background:#fff;color:var(--navy);border-bottom:2px solid var(--teal)}.brand span,.hero p.lead,.meta{color:var(--muted)}.eyebrow{color:var(--teal-dark)}.hero{padding:20px 0}.hero-actions,nav,.banner .btn{display:none}.wrap{width:100%}.panel,.kpi{box-shadow:none;break-inside:avoid}.grid2,.grid3,.kpis{gap:8px}.banner{background:#fff;color:var(--ink);border:1px solid var(--line)}.banner p{color:var(--muted)}h2,h3{break-after:avoid}section{margin-bottom:16px}.flow{gap:8px}.step:after{display:none}thead th,.fill,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <strong>Muhammed N. Mian</strong>
+      <span>Project Management &amp; PMO · Independent AI &amp; SAP Projects</span>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">AI-P03-R1 · Automotive · Independent case study</p>
+      <h1>Automotive lead qualification &amp; business process automation</h1>
+      <p class="lead">Turning event-kiosk submissions into prioritized, explainable lead decisions — with master-data integrity, consent governance and evidence-based delivery acceptance.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="AI-P03-R1_Business_Analytics_Dashboard_v1.0.html">Explore the business dashboard&nbsp; →</a>
+        <a class="btn outline" href="#delivery">Review delivery governance</a>
+      </div>
+      <div class="meta"><span>Role: independent project owner &amp; delivery lead</span><span>Accepted prototype · December 2026</span><span>Initial Lead-to-Cash phase</span></div>
+    </div>
+  </div>
+</header>
+<nav aria-label="Case study sections">
+  <div class="wrap">
+    <ul><li><a href="#outcomes">Quality outcomes</a></li><li><a href="#problem">Business challenge</a></li><li><a href="#solution">Solution</a></li><li><a href="#results">Scenario results</a></li><li><a href="#delivery">PMO delivery</a></li><li><a href="#scope">Scope &amp; limitations</a></li></ul>
+  </div>
+</nav>
+<main class="wrap">
+  <section id="outcomes" aria-labelledby="outcome-heading">
+    <h2 id="outcome-heading">Evidence of delivery</h2>
+    <div class="kpis">
+      <div class="kpi"><strong>76/76</strong><span>Automated regression cases</span><small>Passed in each test environment</small></div>
+      <div class="kpi"><strong>2,306</strong><span>Assertions &amp; comparisons</span><small>All passed per environment</small></div>
+      <div class="kpi"><strong>28/28</strong><span>Accepted quality gates</span><small>Per environment</small></div>
+      <div class="kpi"><strong>0</strong><span>Outstanding functional defects identified</span><small>Within the accepted test scope</small></div>
+    </div>
+    <p class="note">Test and acceptance results for a controlled prototype; these do not represent production sales, revenue, productivity or conversion metrics.</p>
+  </section>
+
+  <section id="problem" class="grid2" aria-label="Business challenge and solution objectives">
+    <article class="panel">
+      <h2>Business challenge</h2>
+      <p>At an automotive event, a large volume of visitor inquiries can arrive with inconsistent contact details, vehicle selections, budgets and purchase intentions. Unstructured follow-up makes prioritization difficult and can create consent-related risk.</p>
+      <p>The illustrative use case is a digital auto-show kiosk, with synthetic visitor and vehicle data.</p>
+    </article>
+    <article class="panel">
+      <h2>Delivery objective</h2>
+      <p>Define, implement and validate a repeatable intake-to-qualification process that gives sales stakeholders a reliable next-action recommendation while maintaining independent consent and exception controls.</p>
+      <p><strong>Decision:</strong> prioritize qualified leads and route exceptions for appropriate review, rather than automatically contact every high-scoring lead.</p>
+    </article>
+  </section>
+
+  <section id="solution" aria-labelledby="solution-heading">
+    <h2 id="solution-heading">Business process design</h2>
+    <div class="panel">
+      <div class="flow" aria-label="Qualification process">
+        <div class="step"><strong>Capture &amp; validate</strong><span>Standardize kiosk submissions and reject invalid inputs.</span></div>
+        <div class="step"><strong>Enrich &amp; reconcile</strong><span>Validate the vehicle selection against controlled reference data.</span></div>
+        <div class="step"><strong>Qualify &amp; classify</strong><span>Use explainable business criteria to prioritize valid, matched leads.</span></div>
+        <div class="step"><strong>Govern &amp; recommend</strong><span>Separate commercial qualification from outreach authorization.</span></div>
+      </div>
+      <div class="guardrails" aria-label="Independent decision safeguards">
+        <div class="guard"><strong>Validation failure</strong>Stop before scoring when requirements are not met.</div>
+        <div class="guard"><strong>Master-data mismatch</strong>Route for human review; do not generate a score.</div>
+        <div class="guard"><strong>Consent declined</strong>Retain commercial qualification but suppress outreach.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="results-heading">
+    <h2 id="results-heading">What the prototype demonstrated</h2>
+    <p class="sub">Six owner-accepted original live integration scenarios; the sample was intentionally designed to exercise business decisions and control exceptions.</p>
+    <div class="grid2">
+      <article class="panel">
+        <h3>Lead qualification funnel</h3>
+        <div class="chart">
+          <div class="bar-row"><span>Captured</span><div class="track" aria-hidden="true"><div class="fill" style="width:100%"></div></div><strong>6</strong></div>
+          <div class="bar-row"><span>Validated</span><div class="track" aria-hidden="true"><div class="fill" style="width:83.333%"></div></div><strong>5</strong></div>
+          <div class="bar-row"><span>Master matched</span><div class="track" aria-hidden="true"><div class="fill teal" style="width:66.667%"></div></div><strong>4</strong></div>
+          <div class="bar-row"><span>Scored</span><div class="track" aria-hidden="true"><div class="fill teal" style="width:66.667%"></div></div><strong>4</strong></div>
+          <div class="bar-row"><span>Outreach authorized</span><div class="track" aria-hidden="true"><div class="fill teal" style="width:50%"></div></div><strong>3</strong></div>
+        </div>
+        <div class="callout">Three authorized decision outputs; <strong>no actual customer outreach</strong> was performed.</div>
+      </article>
+      <article class="panel">
+        <h3>Decision governance in action</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Decision outcome</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">High-intent lead</th><td><span class="pill">HOT</span> Priority review</td></tr>
+              <tr><th scope="row">Moderate-intent lead</th><td><span class="pill warn">WARM</span> Standard review</td></tr>
+              <tr><th scope="row">Low-intent lead</th><td><span class="pill neutral">COLD</span> Low-priority review</td></tr>
+              <tr><th scope="row">Consent declined</th><td><span class="pill stop">Suppressed</span> Despite HOT score</td></tr>
+              <tr><th scope="row">Invalid budget</th><td>Stopped before scoring</td></tr>
+              <tr><th scope="row">Vehicle mismatch</th><td>Human review required</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Zero unauthorized outreach authorizations were identified in the tested scope.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="delivery" aria-labelledby="delivery-heading">
+    <h2 id="delivery-heading">Project leadership &amp; delivery governance</h2>
+    <p class="sub">Activities demonstrated through independent ownership of requirements, implementation, validation, evidence and acceptance.</p>
+    <div class="grid2 delivery">
+      <article class="panel"><h3>Scope &amp; requirements</h3><p>Translated the automotive lead qualification use case into controlled business requirements, process rules, exception paths and testable acceptance criteria. Kept full Lead-to-Cash implementation outside the initial scope.</p></article>
+      <article class="panel"><h3>Data &amp; process integration</h3><p>Established a controlled eight-record synthetic vehicle master, enforced input validation, verified lookup dependency remapping and reconciled 72 master-data business values during the original integrity review.</p></article>
+      <article class="panel"><h3>Risk, quality &amp; change management</h3><p>Implemented automated regression across validation, functional and exception paths. Tracked observations, retained audit evidence, distinguished business exceptions from functional defects, and documented deferred scope and residual risk.</p></article>
+      <article class="panel"><h3>Acceptance &amp; release readiness</h3><p>Froze the accepted baseline, sanitized the release candidate, repeated tests in an isolated local environment and independently reconciled all 31 private release artifacts after upload.</p></article>
+    </div>
+  </section>
+
+  <section id="quality" aria-labelledby="quality-heading">
+    <h2 id="quality-heading">Quality assurance &amp; reproducibility</h2>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Validation measure</th><th scope="col" class="num">Original</th><th scope="col" class="num">Local portability</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Validation regression</th><td class="num">22/22</td><td class="num">22/22</td></tr>
+            <tr><th scope="row">Functional regression</th><td class="num">34/34</td><td class="num">34/34</td></tr>
+            <tr><th scope="row">Technical exception regression</th><td class="num">20/20</td><td class="num">20/20</td></tr>
+            <tr><th scope="row">Live integration</th><td class="num">6/6</td><td class="num">4/4</td></tr>
+            <tr><th scope="row">Total cases &amp; scenarios passed</th><td class="num"><strong>82/82</strong></td><td class="num"><strong>80/80</strong></td></tr>
+            <tr><th scope="row">Automated assertions / comparisons</th><td class="num">2,306/2,306</td><td class="num">2,306/2,306</td></tr>
+            <tr><th scope="row">Quality gates accepted</th><td class="num">28/28</td><td class="num">28/28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:12px">The portability test used a separate runtime and storage on the same Windows computer, not a third-party or cross-platform certification. The repeated tests are not all unique test requirements; totals are reported separately by environment.</p>
+      <p class="callout" style="margin-top:14px"><strong>Release integrity:</strong> 31/31 private release artifacts independently matched the approved fingerprints after GitHub upload. All 95/95 dashboard governance controls were accepted as a separate set of controls.</p>
+    </div>
+  </section>
+
+  <section id="dashboard" class="banner" aria-labelledby="dashboard-heading">
+    <div>
+      <h2 id="dashboard-heading">Explore the decision evidence</h2>
+      <p>Switch between Executive overview, Sales prioritization and PMO governance. Filter outcomes, review scenario details and export the synthetic business results.</p>
+    </div>
+    <a class="btn primary" href="AI-P03-R1_Business_Analytics_Dashboard_v1.0.html">Open interactive dashboard&nbsp; →</a>
+  </section>
+
+  <section id="scope" class="grid2" aria-label="Scope and future roadmap">
+    <article class="panel">
+      <h2>Scope &amp; limitations</h2>
+      <ul class="bullets">
+        <li>Independent prototype using synthetic data; not an automotive OEM deployment or event affiliation.</li>
+        <li>Initial qualification only; no order, payment, fulfillment, CRM integration or actual outreach.</li>
+        <li>AI-assisted delivery with deterministic rule-based execution using n8n and JavaScript; no deployed autonomous AI agent.</li>
+        <li>Results demonstrate tested capabilities, not verified production savings, conversion uplift or operational service levels.</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <h2>Future development</h2>
+      <ul class="bullets">
+        <li>Persistent lead repository and data retention/access controls, deferred from the accepted baseline.</li>
+        <li>Controlled CRM and human approval integration, subject to additional requirements and authorization.</li>
+        <li>Operational monitoring of intermittent kiosk test-form behavior; the permanent root cause was not conclusively established.</li>
+        <li>Production-scale performance, security and recovery testing before any production deployment.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>AI-P03-R1 · Muhammed N. Mian · Independent portfolio project</span>
+    <span>Case study v1.0 · Synthetic test evidence · © 2026 Muhammed N. Mian</span>
+  </div>
+</footer>
+</body>
+</html>
